@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- The SYMON Almanack 網站 ・ 最新版本 ・ 第十九次更新 ・ 所有文章卡、Perspectives 帶、最新文章彈窗加作者名 By Symon Chan；第十八次更新內容： 加點讚及評論位置（文章卡、文章頂、文末），重點句加金色螢光筆；第十七次更新內容： 領域頁加領域分頁掣、Covers 範圍行、Other areas 改為領域卡；文章頁加閱讀進度條、Part 跳轉、分享掣；全站加最新文章彈窗（螢幕正中、背景模糊，只喺首頁、領域頁、書架、About 出）；文章列表改為獨立卡片條；第一篇正式文章 Why the rich keep getting richer 上線，分六部分，封面及正文七張暫用相片，四幅彩色自繪圖表（480 公式卡、按揭成本、通脹侵蝕、現金對資產二十年）；新增 Key figures、Script、Part 標籤、Quadrant 象限圖、Flows 現金流模式圖五個文章元件，以及 line-circle、two-towers 兩張專屬插圖 -->
+<!-- The SYMON Almanack 網站 ・ 最新版本 ・ 第二十次更新 ・ 四大領域重新定義：Business 分 Business models／Brand／Marketing／Sales／Operations／Industries 六個分區，Finance 分 Private equity and VC／Investment banking／Asset management／Wealth management／Family offices 五個分區；領域頁以分區封面卡（16:9，深淺相間）入口，每個分區有獨立頁（網址 #領域/分區：This section answers 三條問題、分區文章、More in 分區卡）；The Path 改為按季，領域頁四張季度海報卡（3:4，Now showing／Starts），每季獨立頁以 Episode 形式排列（The plan → 中途文章 → Finale The reflection，Season 01：Dec 2026 – Mar 2027）；佔位文章按分區重新分類（Business models 兩篇、Industries 一篇、Investment banking 兩篇、Private equity and VC 一篇、Asset management 一篇），Season 01 加 Episode 02 Why I started writing in public；新增 The Path 兩個範本頁：#season-plan（The plan：The season in one line、Where I'm starting from、What I'm committing to 表（Area／Commitment／Proof／Checkpoint／Type 必達或進取）、Checkpoints 路線圖、Why these、What I'm not doing、How I'll report back）及 #season-review（The reflection：The scorecard 0–1.0 評分表、What went well、What didn't go well、What I learned 因果鏈、What carries into Season 02）；About 頁四大領域說明同步更新；第十九次更新內容： 所有文章卡、Perspectives 帶、最新文章彈窗加作者名 By Symon Chan；第十八次更新內容： 加點讚及評論位置（文章卡、文章頂、文末），重點句加金色螢光筆；第十七次更新內容： 領域頁加領域分頁掣、Covers 範圍行、Other areas 改為領域卡；文章頁加閱讀進度條、Part 跳轉、分享掣；全站加最新文章彈窗（螢幕正中、背景模糊，只喺首頁、領域頁、書架、About 出）；文章列表改為獨立卡片條；第一篇正式文章 Why the rich keep getting richer 上線，分六部分，封面及正文七張暫用相片，四幅彩色自繪圖表（480 公式卡、按揭成本、通脹侵蝕、現金對資產二十年）；新增 Key figures、Script、Part 標籤、Quadrant 象限圖、Flows 現金流模式圖五個文章元件，以及 line-circle、two-towers 兩張專屬插圖 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -395,6 +395,44 @@
   .tab:hover{background:#E8E8E2}
   .tab:active{transform:scale(.97)}
   .tab.on{background:var(--ink);color:var(--white)}
+  .subtabs{margin-top:10px}
+  .hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+  .hub-grid.two{grid-template-columns:repeat(2,1fr)}
+  .hub-card{display:block}
+  .hub-cover{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:space-between;padding:28px;border-radius:12px;background:var(--ink);color:var(--white);transition:transform .35s var(--ease)}
+  .hub-cover .label{color:var(--band-sub)}
+  .hub-cover.light{background:var(--soft);color:var(--ink)}
+  .hub-cover.light .label{color:var(--body)}
+  .hub-name{display:block;font-size:36px;font-weight:700;line-height:1.05;letter-spacing:-.03em}
+  .season-cover .hub-name{font-size:34px}
+  .hub-range{display:block;margin-top:10px;font-size:15px;font-weight:500;color:var(--band-sub)}
+  .hub-cover.light .hub-range{color:var(--body)}
+  .hub-card:hover .hub-cover{transform:translateY(-4px)}
+  .hub-card:active .hub-cover{transform:scale(.97)}
+  .hub-text{margin-top:18px;font-size:15px;color:var(--body);line-height:1.6}
+  .hub-card .meta,.ep-row .meta{margin-top:8px;font-size:13px;font-weight:400;color:var(--mute)}
+  .hub-grid.seasons{grid-template-columns:repeat(4,1fr)}
+  .season-cover{aspect-ratio:3/4}
+  .hub-card .go{margin-top:12px;font-size:15px;font-weight:600;color:var(--ink)}
+  .hub-questions{max-width:720px;padding:28px;border-radius:12px;background:var(--white);box-shadow:0 1px 0 #E2E2DD, 0 4px 18px rgba(20,20,20,.06)}
+  .hub-questions ol{margin-top:16px;padding-left:22px;display:grid;gap:10px}
+  .hub-questions li{font-size:17px;font-weight:500;color:var(--ink);line-height:1.5}
+  .ep-list{display:grid;border-top:2px solid var(--ink)}
+  .ep-row{display:grid;grid-template-columns:1fr 280px;gap:32px;align-items:center;padding:32px 0;border-bottom:1px solid var(--line)}
+  .ep-row h3{margin-top:10px;font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+  .ep-row .dek{margin-top:10px;font-size:16px;color:var(--body);line-height:1.6;max-width:56ch}
+  .ep-row .label{color:var(--ink)}
+  .ep-empty{grid-template-columns:1fr}
+  .ep-empty h3{color:var(--body)}
+  .slot-empty{display:flex;flex-direction:column;gap:8px;border-radius:12px;background:var(--soft)}
+  .slot-empty .label{color:var(--body)}
+  .slot-empty h3{font-size:21px;font-weight:600;line-height:1.3;color:var(--ink)}
+  .slot-empty p{font-size:15px;color:var(--body)}
+  .section-empty{max-width:720px;padding:40px 32px;margin-top:40px}
+  .section-empty .btn{align-self:flex-start;margin-top:12px}
+  @media (max-width:920px){ .hub-grid,.hub-grid.seasons{grid-template-columns:repeat(2,1fr)} .ep-row{grid-template-columns:1fr 200px} }
+  @media (max-width:640px){ .hub-grid,.hub-grid.two{grid-template-columns:1fr} .hub-grid.seasons{grid-template-columns:repeat(2,1fr);gap:28px 16px} .hub-cover{padding:22px} .hub-name{font-size:30px} .season-cover .hub-name{font-size:24px} .ep-row{grid-template-columns:1fr;gap:18px} .ep-row h3{font-size:22px} }
+  @media (prefers-reduced-motion:reduce){ .hub-card:hover .hub-cover,.hub-card:active .hub-cover{transform:none} }
   .tab.on span{color:var(--band-sub)}
   .doors.three{margin-top:0;grid-template-columns:repeat(3,1fr)}
   .door.wide{grid-template-columns:1fr 112px;min-height:148px;padding:20px 16px 20px 24px}
@@ -1462,6 +1500,229 @@
     </section>
   </article>
 </div>
+<!-- ================= THE PATH: SEASON PLAN (TEMPLATE) ================= -->
+<div data-view="season-plan">
+  <article>
+    <header class="article-head notranslate">
+      <div class="wrap">
+        <div class="inner">
+          <div class="article-top">
+            <a href="#the-path/s1" class="back">&larr; Season 01</a>
+            <div class="lang" role="group" aria-label="Article body language">
+              <button type="button" data-lang="zh" aria-pressed="true" lang="zh-Hant-HK">中</button>
+              <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+          </div>
+          <p class="kicker notranslate"><span class="hl hl-the-path">The Path</span></p>
+          <h1>Season 01: what I'm working on next</h1>
+          <p class="dek">The plan for December 2026 to March 2027: what I'm taking on, how I'll prove it, and when I'll check.</p>
+          <p class="format-note"><span class="label">Format · Deep Talk</span><span>Written as a conversation: one question, thought through from the simple to the deep.</span></p>
+          <div class="byline notranslate">
+            <span>By <strong>Symon Chan</strong></span>
+            <span>Episode 01 · The plan</span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="hero-fig">
+        <div class="ph r169 notranslate"><span>Lead image 16:9</span></div>
+        <figcaption lang="zh-Hant-HK">圖片說明：本季主圖，例如書桌、書架或訓練場地，只用自己拍攝的相片。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <div class="oneline">
+          <p class="label notranslate">The season in one line</p>
+          <p lang="zh-Hant-HK">一句話講清楚：這一季最想完成的一件事。</p>
+          <ul class="takeaways" lang="zh-Hant-HK">
+            <li>重點範疇一，限一行。</li>
+            <li>重點範疇二，限一行。</li>
+            <li>重點範疇三，限一行。</li>
+          </ul>
+        </div>
+
+        <h2 class="notranslate">Where I'm starting from</h2>
+        <p lang="zh-Hant-HK">先交代起點：每個範疇現在去到哪裏，季尾才有東西可以比較。只寫可以公開的數字，不寫任何金額。</p>
+        <div class="table-wrap">
+          <table lang="zh-Hant-HK">
+            <thead class="notranslate"><tr><th>Area</th><th>Where I am now</th><th>As of</th></tr></thead>
+            <tbody>
+              <tr><td>範疇</td><td>現況數字或描述</td><td>日期</td></tr>
+              <tr><td>範疇</td><td>現況數字或描述</td><td>日期</td></tr>
+              <tr><td>範疇</td><td>現況數字或描述</td><td>日期</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="notranslate">What I'm committing to</h2>
+        <p lang="zh-Hant-HK">每個承諾都有一件看得見的交付物和一個檢查日期。<strong>必達</strong>的目標要全數完成；<strong>進取</strong>的目標做到六至七成已算成功。每季最多三個重點範疇。</p>
+        <div class="table-wrap">
+          <table lang="zh-Hant-HK">
+            <thead class="notranslate"><tr><th>Area</th><th>Commitment</th><th>Proof</th><th>Checkpoint</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>範疇</td><td>承諾，要有數字</td><td>網站上看得見的交付物</td><td>日期</td><td>必達</td></tr>
+              <tr><td>範疇</td><td>承諾，要有數字</td><td>網站上看得見的交付物</td><td>日期</td><td>進取</td></tr>
+              <tr><td>範疇</td><td>承諾，要有數字</td><td>網站上看得見的交付物</td><td>日期</td><td>進取</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="diagram" aria-label="Checkpoints">
+          <p class="label notranslate">Checkpoints</p>
+          <ol class="roadmap" lang="zh-Hant-HK">
+            <li><span class="step notranslate">Month 01</span><span class="dot" aria-hidden="true"></span><div class="body"><p class="dg-title">第一個檢查點</p><p class="dg-text">日期，以及這時應該完成甚麼。</p></div></li>
+            <li><span class="step notranslate">Month 02</span><span class="dot" aria-hidden="true"></span><div class="body"><p class="dg-title">第二個檢查點</p><p class="dg-text">日期，以及這時應該完成甚麼。</p></div></li>
+            <li><span class="step notranslate">Month 03</span><span class="dot" aria-hidden="true"></span><div class="body"><p class="dg-title">第三個檢查點</p><p class="dg-text">日期，以及這時應該完成甚麼。</p></div></li>
+            <li><span class="step notranslate">Month 04</span><span class="dot" aria-hidden="true"></span><div class="body"><p class="dg-title">季尾：The reflection</p><p class="dg-text">31 Mar 2027 交代全部結果。</p></div></li>
+          </ol>
+          <figcaption lang="zh-Hant-HK">本季檢查點，最後一步以深藍標示為季尾檢討。</figcaption>
+        </figure>
+
+        <h2 class="notranslate">Why these, and not others</h2>
+        <p lang="zh-Hant-HK">為甚麼這一季選這幾個範疇：它們連繫到哪個更長遠的方向，以及為甚麼現在做。</p>
+
+        <h2 class="notranslate">What I'm not doing this season</h2>
+        <p lang="zh-Hant-HK">刻意放下的事情，和放下的原因。說清楚不做甚麼，比列出想做甚麼更難。</p>
+        <ul lang="zh-Hant-HK">
+          <li>這一季不做的事，以及原因。</li>
+          <li>這一季不做的事，以及原因。</li>
+        </ul>
+
+        <blockquote class="pull">
+          <p lang="zh-Hant-HK">金句：這一季給自己的一句話。</p>
+          <cite class="notranslate">Symon Chan</cite>
+        </blockquote>
+
+        <span class="nudge-point" aria-hidden="true"></span>
+        <h2 class="notranslate">How I'll report back</h2>
+        <p lang="zh-Hant-HK">每到檢查點更新一次進度；季尾寫 The reflection，逐項對照上面的承諾，做到幾多、為甚麼。</p>
+
+        <div class="talk notranslate">
+          <div>
+            <p class="label">Think with me</p>
+            <p class="talk-title">Want to go further on this?</p>
+            <p class="talk-text">More to add, a different view, or a question it raised. Message me.</p>
+          </div>
+          <a href="https://www.linkedin.com/in/symonchanchun" class="btn">Connect on LinkedIn</a>
+        </div>
+
+        <p class="disclaimer" lang="zh-Hant-HK">個人學習筆記，不構成投資建議。</p>
+      </div>
+    </div>
+
+    <section class="next notranslate">
+      <div class="wrap">
+        <div class="block-head"><div><p class="label">Keep following</p><h2 class="section-title" style="margin-top:12px">The rest of Season 01</h2></div><a href="#the-path/s1" class="link-arrow">See every episode &rarr;</a></div>
+      </div>
+    </section>
+  </article>
+</div>
+<!-- ================= THE PATH: SEASON REFLECTION (TEMPLATE) ================= -->
+<div data-view="season-review">
+  <article>
+    <header class="article-head notranslate">
+      <div class="wrap">
+        <div class="inner">
+          <div class="article-top">
+            <a href="#the-path/s1" class="back">&larr; Season 01</a>
+            <div class="lang" role="group" aria-label="Article body language">
+              <button type="button" data-lang="zh" aria-pressed="true" lang="zh-Hant-HK">中</button>
+              <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+          </div>
+          <p class="kicker notranslate"><span class="hl hl-the-path">The Path</span></p>
+          <h1>Season 01 in review</h1>
+          <p class="dek">What I set out to do from December to March, what actually happened, and what changes next.</p>
+          <p class="format-note"><span class="label">Format · Deep Talk</span><span>Written as a conversation: one question, thought through from the simple to the deep.</span></p>
+          <div class="byline notranslate">
+            <span>By <strong>Symon Chan</strong></span>
+            <span>Finale · The reflection</span>
+            <span>6 min read</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="hero-fig">
+        <div class="ph r169 notranslate"><span>Lead image 16:9</span></div>
+        <figcaption lang="zh-Hant-HK">圖片說明：本季的一張代表相片，只用自己拍攝的相片。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <div class="oneline">
+          <p class="label notranslate">The season in one line</p>
+          <p lang="zh-Hant-HK">一句話總結這一季：最大的收穫，或者最大的落差。</p>
+          <ul class="takeaways" lang="zh-Hant-HK">
+            <li>做到了甚麼，限一行。</li>
+            <li>沒有做到甚麼，限一行。</li>
+            <li>下一季會改變甚麼，限一行。</li>
+          </ul>
+        </div>
+
+        <h2 class="notranslate">The scorecard</h2>
+        <p lang="zh-Hant-HK">逐項對照季初的承諾。每項以 0 至 1.0 評分：必達目標要做到 1.0；進取目標做到 0.6 至 0.7 已算成功，次次 1.0 代表目標定得太低。</p>
+        <div class="table-wrap">
+          <table lang="zh-Hant-HK">
+            <thead class="notranslate"><tr><th>Commitment</th><th>Target</th><th>Result</th><th>Score</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>季初承諾</td><td>目標數字</td><td>實際結果</td><td>0.0</td><td>必達</td></tr>
+              <tr><td>季初承諾</td><td>目標數字</td><td>實際結果</td><td>0.0</td><td>進取</td></tr>
+              <tr><td>季初承諾</td><td>目標數字</td><td>實際結果</td><td>0.0</td><td>進取</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="notranslate">What went well</h2>
+        <p lang="zh-Hant-HK">做得好的地方，以及做得好的原因：是方法對了，還是條件剛好配合。</p>
+
+        <h2 class="notranslate">What didn't go well</h2>
+        <p lang="zh-Hant-HK">沒有做到的地方，誠實寫出原因。不找藉口，只找可以改的地方。</p>
+
+        <h2 class="notranslate">What I learned</h2>
+        <p lang="zh-Hant-HK">以因果鏈寫出這一季最重要的一個教訓。</p>
+        <ol class="chain" lang="zh-Hant-HK">
+          <li>因為發生了 A。</li>
+          <li>所以結果變成 B。</li>
+          <li>因此下一季要改成 C。</li>
+        </ol>
+
+        <blockquote class="pull">
+          <p lang="zh-Hant-HK">金句：這一季最想留給自己的一句話。</p>
+          <cite class="notranslate">Symon Chan</cite>
+        </blockquote>
+
+        <span class="nudge-point" aria-hidden="true"></span>
+        <h2 class="notranslate">What carries into Season 02</h2>
+        <p lang="zh-Hant-HK">哪些承諾延續、哪些放下、哪些是新加入的，下一季的 The plan 會再詳細交代。</p>
+        <ul lang="zh-Hant-HK">
+          <li>延續：承諾，以及原因。</li>
+          <li>放下：承諾，以及原因。</li>
+          <li>新加入：承諾，以及原因。</li>
+        </ul>
+
+        <div class="talk notranslate">
+          <div>
+            <p class="label">Think with me</p>
+            <p class="talk-title">Want to go further on this?</p>
+            <p class="talk-text">More to add, a different view, or a question it raised. Message me.</p>
+          </div>
+          <a href="https://www.linkedin.com/in/symonchanchun" class="btn">Connect on LinkedIn</a>
+        </div>
+
+        <p class="disclaimer" lang="zh-Hant-HK">個人學習筆記，不構成投資建議。</p>
+      </div>
+    </div>
+
+    <section class="next notranslate">
+      <div class="wrap">
+        <div class="block-head"><div><p class="label">Keep following</p><h2 class="section-title" style="margin-top:12px">What comes next</h2></div><a href="#the-path" class="link-arrow">See every season &rarr;</a></div>
+      </div>
+    </section>
+  </article>
+</div>
 <!-- ================= BOOK NOTE VIEW (TEMPLATE) ================= -->
 <div data-view="book">
   <article>
@@ -1556,7 +1817,7 @@
 <div data-view="list" class="notranslate">
   <header class="page-head">
     <div class="wrap">
-      <a href="#home" class="back">&larr; Home</a>
+      <a href="#home" class="back" id="listBack">&larr; Home</a>
       <p class="label" id="listLabel">Area</p>
       <h1 id="listTitle">Area</h1>
       <p class="intro" id="listIntro"></p>
@@ -1613,10 +1874,10 @@
         <p>Each area covers different ground, so each is written differently. Business and Finance are research: structured, sourced and precise. Perspectives and The Path are personal, and read more like a conversation.</p>
       </div>
       <ul class="now-list" style="margin-top:28px;max-width:720px">
-        <li><span class="k">Business</span><span class="v">Case studies of how companies operate, where their profit comes from, and how a business could be run better. Written as structured research, with data, sources and a clear argument.</span></li>
-        <li><span class="k">Finance</span><span class="v">Asset management, banking, capital markets, and large transactions such as mergers and acquisitions. The most technical pieces on the site, written with the care of an analyst's note.</span></li>
+        <li><span class="k">Business</span><span class="v">How to run a business well, one function at a time: business models, brand, marketing, sales and operations, plus which industries are worth building in. Built from case studies, data and the best books on each, and written as structured research with sources.</span></li>
+        <li><span class="k">Finance</span><span class="v">How the finance industry works from the inside, from private equity and investment banking to asset management, wealth management and family offices. Written with the care of an analyst's note.</span></li>
         <li><span class="k">Perspectives</span><span class="v">Mindset, habits, and how I think about money and work. More personal, and more conversational.</span></li>
-        <li><span class="k">The Path</span><span class="v">What I have tried myself, and what each attempt taught me. A first-hand account, mistakes included.</span></li>
+        <li><span class="k">The Path</span><span class="v">What I'm working on next, season by season: the skills I'm learning, the projects I start and the goals I set, with an honest reflection when each season ends.</span></li>
         <li><span class="k">Books</span><span class="v">Short reflections on what I am reading, and what I actually use from it.</span></li>
       </ul>
       <div class="prose" style="padding:0;margin:0;max-width:720px">
@@ -1740,27 +2001,41 @@
   // and "All writing" are all built from these lists, so publishing means adding one line here.
   // A published article also has slug (its own page id), img (its drawing) and live:true.
   const AREAS = {
-    'business':     { n:'01', name:'Business', intro:'How companies actually work: who pays, for what, and where the profit comes from.', short:'How companies make money.', chips:['Business models','Marketing and sales','Operations','Industries','Startups'] },
-    'finance':      { n:'02', name:'Finance', intro:'How money is raised, priced, managed and moved, from markets and banks to the biggest deals.', short:'How money moves.', chips:['Markets','Investing','Banking','Deals and M&amp;A','Asset management'] },
+    'business':     { n:'01', name:'Business', intro:'How to build and run a business well, one function at a time, drawn from case studies, data and the best books on each.', short:'How to run a business well.', chips:['Business models','Brand','Marketing','Sales','Operations','Industries'],
+      subs:[ { k:'business-models', name:'Business models', d:'How a business makes money: who pays, for what, and what it costs to deliver.', q:["Who pays, for what, and how often?","Where does the profit actually come from?","What stops a rival from copying it?"] },
+             { k:'brand', name:'Brand', d:'How a business decides who it is for, and makes people remember it.', q:["Who is the business for, and who is it not for?","What do customers say about it in one sentence?","Why do some brands charge more for the same thing?"] },
+             { k:'marketing', name:'Marketing', d:'How a business wins attention and turns it into demand.', q:["Where does attention come from, and what does it cost?","How does a stranger become someone who wants to buy?","Which channels keep working as a business grows?"] },
+             { k:'sales', name:'Sales', d:'How interest becomes a paying customer.', q:["What happens between interest and payment?","Why do customers say no, and what changes their mind?","How does selling stop depending on one person?"] },
+             { k:'operations', name:'Operations', d:'How the work gets delivered, the same way, every time.', q:["How does the work get done the same way every time?","Where does the business break when it grows?","What does it cost to serve one more customer?"] },
+             { k:'industries', name:'Industries', d:'Which industries are worth building in, tested one step at a time.', q:["Is the market growing, and where?","Is there a real problem people already pay to solve?","Is there still room for a new player?"] } ] },
+    'finance':      { n:'02', name:'Finance', intro:'How the finance industry works from the inside: what each part does, how it makes money, and how it values things.', short:'How finance works from the inside.', chips:['Private equity and VC','Investment banking','Asset management','Wealth management','Family offices'],
+      subs:[ { k:'private-equity-vc', name:'Private equity and VC', d:'Investors who buy into companies, from start-ups to buyouts.', q:["Where does the money come from, and who gets paid first?","How is a start-up or a buyout target valued?","How does the fund make its return, and when?"] },
+             { k:'investment-banking', name:'Investment banking', d:'IPOs, mergers and the advisers behind every big deal.', q:["What does a bank actually do in an IPO or a merger?","How do the advisers get paid?","Who does what, from the first meeting to the closing?"] },
+             { k:'asset-management', name:'Asset management', d:"Firms that invest other people's money, and how they charge for it.", q:["How does a fund earn its fees?","Why does scale matter so much in this business?","How are passive and active managers different?"] },
+             { k:'wealth-management', name:'Wealth management', d:'Advising on and managing money for wealthy individuals.', q:["What does a private bank do for a wealthy client?","How is the adviser paid, and what does that change?","How is a portfolio built around one family’s goals?"] },
+             { k:'family-offices', name:'Family offices', d:'How the wealthiest families organise, invest and pass on their money.', q:["What is a family office, and when does a family need one?","How does it invest differently from a fund?","How is wealth passed from one generation to the next?"] } ] },
     'perspectives': { n:'03', name:'Perspectives', intro:'What I think about money, wealth, work and life, argued in the open so you can push back.', short:'What I actually think.', chips:['Money and wealth','Mindset','Habits','Work','Life'] },
-    'the-path':     { n:'04', name:'The Path', intro:'My own road in investing and business: what I tried, what failed, and the rules I rewrote.', short:'What I tried and learned.', chips:['Investing journal','Ventures','Money rules'] }
+    'the-path':     { n:'04', name:'The Path', intro:"What I'm working on next, said out loud season by season, and an honest look back when each season ends.", short:"What I'm doing next, and how it went.", chips:['Skills','Projects','Fitness','Competitions'],
+      seasons:[ { k:'s1', name:'Season 01', range:'Dec 2026 – Mar 2027', start:'2026-11-29', end:'2027-03-31', due:'31 Mar 2027' },
+                { k:'s2', name:'Season 02', range:'Apr – Jun 2027', start:'2027-04-01', end:'2027-06-30', due:'30 Jun 2027' },
+                { k:'s3', name:'Season 03', range:'Jul – Sep 2027', start:'2027-07-01', end:'2027-09-30', due:'30 Sep 2027' },
+                { k:'s4', name:'Season 04', range:'Oct – Dec 2027', start:'2027-10-01', end:'2027-12-31', due:'31 Dec 2027' } ] }
   };
   const ARTICLES = [
     { a:'perspectives', f:'Deep Talk',  t:'Why the rich keep getting richer', d:"It was never about how hard you work. It's about which formula you follow.", date:'22 Nov 2026', min:15, slug:'why-the-rich-keep-getting-richer', img:'line-circle', photo:'rich-money', live:true },
-    { a:'business',     f:'Case Study', t:'How a company solves a pain point, and why customers pay for it', d:'One company, one pain point, followed from the customer problem to the profit line.', date:'18 Nov 2026', min:8 },
-    { a:'finance',      f:'Explainer',  t:'How an asset manager actually makes money', d:'Fees, scale and distribution, explained from the ground up.', date:'16 Nov 2026', min:7 },
+    { a:'the-path', s:'s1', pt:'plan', tpl:'season-plan', f:'Deep Talk',  t:"Season 01: what I'm working on next", d:'The skills, projects and goals I am taking on from now until March, and how I will know whether I got there.', date:'29 Nov 2026', min:5 },
+    { a:'the-path', s:'s1', f:'Deep Talk',  t:'Why I started writing in public', d:'What changes when you have to explain an idea to someone else, and why this site is the first project of the season.', date:'29 Nov 2026', min:5 },
+    { s:'business-models', a:'business',     f:'Case Study', t:'How a company solves a pain point, and why customers pay for it', d:'One company, one pain point, followed from the customer problem to the profit line.', date:'18 Nov 2026', min:8 },
+    { s:'asset-management', a:'finance',      f:'Explainer',  t:'How an asset manager actually makes money', d:'Fees, scale and distribution, explained from the ground up.', date:'16 Nov 2026', min:7 },
     { a:'perspectives', f:'Deep Talk',  t:'Should you start a business or get the job first?', d:'A conversation about timing, risk and what each path actually teaches you.', date:'14 Nov 2026', min:12 },
-    { a:'finance',      f:'Case Study', t:'Why a listed company chooses to leave the stock market', d:'Privatisation in Hong Kong: who pays, who decides and what shareholders get.', date:'12 Nov 2026', min:9 },
-    { a:'business',     f:'Explainer',  t:'Mainland China and Hong Kong e-commerce: where the gap comes from', d:'Starting from a hunch and testing it against the numbers.', date:'10 Nov 2026', min:8 },
-    { a:'the-path',     f:'Case Study', t:'The investing rules I rewrote this year', d:'What changed in my process, and why the old rules failed.', date:'8 Nov 2026', min:6 },
+    { s:'investment-banking', a:'finance',      f:'Case Study', t:'Why a listed company chooses to leave the stock market', d:'Privatisation in Hong Kong: who pays, who decides and what shareholders get.', date:'12 Nov 2026', min:9 },
+    { s:'industries', a:'business',     f:'Explainer',  t:'Mainland China and Hong Kong e-commerce: where the gap comes from', d:'Starting from a hunch and testing it against the numbers.', date:'10 Nov 2026', min:8 },
     { a:'perspectives', f:'Explainer',  t:'Busy is not the same as productive', d:'A short note on measuring a day by what it produces.', date:'6 Nov 2026', min:4 },
-    { a:'finance',      f:'Case Study', t:'Buying a company with borrowed money: the leveraged buyout', d:'One famous deal, one concept, every number traced.', date:'4 Nov 2026', min:10 },
+    { s:'private-equity-vc', a:'finance',      f:'Case Study', t:'Buying a company with borrowed money: the leveraged buyout', d:'One famous deal, one concept, every number traced.', date:'4 Nov 2026', min:10 },
     { a:'perspectives', f:'Deep Talk',  t:'What the wealthy seem to understand about luck', d:'Where luck ends, where preparation starts, and why the line matters.', date:'2 Nov 2026', min:10 },
-    { a:'business',     f:'Explainer',  t:'Reading any business model in five questions', d:'Who pays, for what, how often, at what cost, and what stops a rival.', date:'31 Oct 2026', min:7 },
-    { a:'finance',      f:'Explainer',  t:'How a company goes public in Hong Kong', d:'From appointing a sponsor to the first day of trading, step by step.', date:'29 Oct 2026', min:9 },
-    { a:'perspectives', f:'Deep Talk',  t:'Owning a business versus owning a job', d:'Two kinds of income, two kinds of freedom, and the trade-off between them.', date:'27 Oct 2026', min:14 },
-    { a:'the-path',     f:'Explainer',  t:'Why I started writing in public', d:'What changes when you have to explain an idea to someone else.', date:'25 Oct 2026', min:5 },
-    { a:'the-path',     f:'Case Study', t:'What building a small business taught me first', d:'The lessons that only showed up once real customers were paying.', date:'23 Oct 2026', min:8 }
+    { s:'business-models', a:'business',     f:'Explainer',  t:'Reading any business model in five questions', d:'Who pays, for what, how often, at what cost, and what stops a rival.', date:'31 Oct 2026', min:7 },
+    { s:'investment-banking', a:'finance',      f:'Explainer',  t:'How a company goes public in Hong Kong', d:'From appointing a sponsor to the first day of trading, step by step.', date:'29 Oct 2026', min:9 },
+    { a:'perspectives', f:'Deep Talk',  t:'Owning a business versus owning a job', d:'Two kinds of income, two kinds of freedom, and the trade-off between them.', date:'27 Oct 2026', min:14 }
   ];
   const BOOKS = [
     { t:'Never Split the Difference', by:'Chris Voss', s:'Finished', rec:true, v:'Negotiation is listening, not arguing.', m:'Nov 2026' },
@@ -1785,7 +2060,7 @@
   // Article pages mark their drawing slots with data-illo="key".
   document.querySelectorAll('[data-illo]').forEach(el => { el.innerHTML = ILLO[el.dataset.illo] || ''; });
 
-  const link = x => x.slug ? '#' + x.slug : '#article';
+  const link = x => x.slug ? '#' + x.slug : x.tpl ? '#' + x.tpl : '#article';
   const kicker = x => `<p class="kicker"><span class="hl hl-${x.a}">${AREAS[x.a].name}</span><span class="sep">/</span><span class="fmt">${x.f}</span></p>`;
   const meta = x => `<p class="meta">${x.live ? '' : 'Sample · '}By Symon Chan · ${x.date} · ${x.min} min read</p>`;
   // Likes and comments. Counts come from the comment and like services once they are connected
@@ -1830,18 +2105,65 @@
   });
 
   // Area pages and "All writing"
-  function renderList(key){
+  // ---- Sections (Business, Finance) and seasons (The Path): each opens its own page ----
+  const pcs = n => n + (n === 1 ? ' piece' : ' pieces');
+  const today = new Date().toISOString().slice(0,10);
+  const seasonState = S => today < S.start ? 'Starts ' + S.range.split(' – ')[0].replace(/ \d{4}$/,'') + ' ' + S.start.slice(0,4) : today > S.end ? 'Finished' : 'Now showing';
+  const sectionCard = (key, x, i) => { const n = ARTICLES.filter(y => y.a === key && y.s === x.k).length;
+    return `<a href="#${key}/${x.k}" class="hub-card reveal"><div class="hub-cover${i % 2 ? ' light' : ''}"><span class="label">Section ${String(i+1).padStart(2,'0')}</span><span class="hub-name">${x.name}</span></div><p class="hub-text">${x.d}</p><p class="meta">${n ? pcs(n) : 'First piece coming soon'}</p><p class="go">Explore ${x.name} &rarr;</p></a>`; };
+  const seasonCard = S => { const n = ARTICLES.filter(y => y.a === 'the-path' && y.s === S.k).length, st = seasonState(S), on = st === 'Now showing';
+    return `<a href="#the-path/${S.k}" class="hub-card reveal"><div class="hub-cover season-cover${on ? '' : ' light'}"><span class="label">${st}</span><div><span class="hub-name">${S.name}</span><span class="hub-range">${S.range}</span></div></div><p class="meta">${n ? pcs(n) : 'Nothing published yet'}</p><p class="go">${on ? 'Follow this season' : 'See what is coming'} &rarr;</p></a>`; };
+  const gridFor = n => n % 2 === 0 ? 'hub-grid two' : 'hub-grid';
+  function episodes(S){
+    const list = ARTICLES.filter(x => x.a === 'the-path' && x.s === S.k);
+    const plan = list.filter(x => x.pt === 'plan'), refl = list.filter(x => x.pt === 'reflection'), mid = list.filter(x => !x.pt).slice().reverse();
+    const rows = [...plan, ...mid, ...refl];
+    const row = (x, no) => `<a href="${link(x)}" class="ep-row reveal"><div><p class="label">Episode ${String(no).padStart(2,'0')}${x.pt === 'plan' ? ' · The plan' : x.pt === 'reflection' ? ' · The reflection' : ''}</p><h3>${x.t}</h3><p class="dek">${x.d}</p>${meta(x)}</div>${cover(x,'r32')}</a>`;
+    let html = rows.map((x,k) => row(x, k+1)).join('');
+    if (!plan.length) html = `<div class="ep-row ep-empty reveal"><div><p class="label">Episode 01 · The plan</p><h3>What I'm working on next</h3><p class="dek">Published when the season starts.</p></div></div>` + html;
+    if (!refl.length) html += `<div class="ep-row ep-empty reveal"><div><p class="label">Finale · The reflection</p><h3>${S.name} in review</h3><p class="dek">What I set out to do, what I actually did, and what changes next. Due ${S.due}.</p></div></div>`;
+    return `<div class="ep-list">${html}</div>`;
+  }
+  const head = (label, title, text, top) => `<div class="block-head"${top ? ' style="margin-top:72px"' : ''}><div><p class="label">${label}</p><h2 class="section-title" style="margin-top:12px">${title}</h2>${text ? `<p>${text}</p>` : ''}</div></div>`;
+  function renderList(key, subKey){
     const all = key === 'writing';
-    const list = all ? ARTICLES : ARTICLES.filter(x => x.a === key);
     const A = all ? { n:'', name:'All writing', intro:'Every piece across the four areas, newest first. Choose an area to narrow it down.', chips:[] } : AREAS[key];
-    document.getElementById('listLabel').textContent = all ? 'The SYMON Almanack · ' + list.length + ' pieces' : 'Area ' + A.n + ' of 04 · ' + list.length + ' pieces';
-    document.getElementById('listTitle').textContent = A.name;
-    document.getElementById('listIntro').textContent = A.intro;
-    document.getElementById('listChips').innerHTML = A.chips.length ? '<span class="label">Covers</span> ' + A.chips.join(' · ') : '';
+    const area = all ? ARTICLES : ARTICLES.filter(x => x.a === key);
+    const sub = (!all && subKey && A.subs) ? A.subs.find(x => x.k === subKey) : null;
+    const season = (!all && subKey && A.seasons) ? A.seasons.find(x => x.k === subKey) : null;
+    const one = sub || season, idx = sub ? A.subs.indexOf(sub) : -1;
+    const list = one ? area.filter(x => x.s === one.k) : area;
+    const back = document.getElementById('listBack');
+    back.innerHTML = one ? `&larr; ${A.name}` : '&larr; Home';
+    back.setAttribute('href', one ? '#' + key : '#home');
+    document.getElementById('listLabel').textContent = all ? 'The SYMON Almanack · ' + pcs(list.length)
+      : sub ? A.name + ' · Section ' + String(idx+1).padStart(2,'0') + ' of ' + String(A.subs.length).padStart(2,'0') + ' · ' + pcs(list.length)
+      : season ? 'The Path · ' + season.range + ' · ' + seasonState(season)
+      : 'Area ' + A.n + ' of 04 · ' + pcs(area.length);
+    document.getElementById('listTitle').textContent = one ? one.name : A.name;
+    document.getElementById('listIntro').textContent = sub ? sub.d : season ? 'What I set out to do this season, the steps along the way, and an honest look back at the end.' : A.intro;
+    document.getElementById('listChips').innerHTML = (!one && !A.subs && A.chips.length) ? '<span class="label">Covers</span> ' + A.chips.join(' · ') : '';
     const tab = (href, name, n, on) => `<a href="${href}" class="tab${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${name}<span>${n}</span></a>`;
-    document.getElementById('listTabs').innerHTML = tab('#writing','All', ARTICLES.length, all) +
+    document.getElementById('listTabs').innerHTML = one ? '' : tab('#writing','All', ARTICLES.length, all) +
       Object.keys(AREAS).map(k => tab('#' + k, AREAS[k].name, ARTICLES.filter(x => x.a === k).length, k === key)).join('');
-    document.getElementById('listBody').innerHTML = frontPage(list);
+    let body;
+    if (sub) {
+      body = `<div class="hub-questions reveal"><p class="label">This section answers</p><ol>${sub.q.map(x => `<li>${x}</li>`).join('')}</ol></div>`;
+      body += list.length ? `<div style="margin-top:56px">${head('In ' + sub.name, pcs(list.length))}</div>` + frontPage(list)
+        : `<div class="slot-empty section-empty reveal"><p class="label">${A.name}</p><h3>The first piece in ${sub.name} is on its way.</h3><p>In the meantime, the rest of ${A.name} is one tap away.</p><a href="#${key}" class="btn ghost">Back to all of ${A.name}</a></div>`;
+      const others = A.subs.map((x,i) => [x,i]).filter(p => p[0] !== sub);
+      body += head('Keep exploring', 'More in ' + A.name, '', true) + `<div class="${gridFor(others.length)}">${others.map(p => sectionCard(key, p[0], p[1])).join('')}</div>`;
+    } else if (season) {
+      body = episodes(season);
+      const others = A.seasons.filter(x => x !== season);
+      body += head('Keep exploring', 'Other seasons', '', true) + `<div class="hub-grid seasons">${others.map(seasonCard).join('')}</div>`;
+    } else if (!all && A.subs) {
+      body = head('Sections', 'Pick a section') + `<div class="${gridFor(A.subs.length)}">${A.subs.map((x,i) => sectionCard(key, x, i)).join('')}</div>`;
+      body += head('Latest', 'Latest in ' + A.name, '', true) + frontPage(list);
+    } else if (!all && A.seasons) {
+      body = head('Seasons', 'Pick a season', 'Each season runs three months: a plan at the start, a reflection at the end.') + `<div class="hub-grid seasons">${A.seasons.map(seasonCard).join('')}</div>`;
+    } else body = frontPage(list);
+    document.getElementById('listBody').innerHTML = body;
     document.getElementById('listOthers').innerHTML = Object.keys(AREAS).filter(k => k !== key).slice(0,3).map(door).join('');
   }
 
@@ -1853,9 +2175,10 @@
   function route(){
     const h = location.hash.replace('#','');
     let target = 'home';
-    if (h === 'article' || h === 'book' || h === 'books' || h === 'me') target = h;
+    if (h === 'article' || h === 'book' || h === 'books' || h === 'me' || h === 'season-plan' || h === 'season-review') target = h;
     else if (ARTICLES.some(x => x.slug === h)) target = h;
     else if (AREAS[h] || h === 'writing') { target = 'list'; renderList(h); }
+    else if (h.includes('/') && AREAS[h.split('/')[0]]) { target = 'list'; renderList(h.split('/')[0], h.split('/')[1]); }
     views.forEach(v => v.classList.toggle('active', v.dataset.view === target));
     if (target !== 'home') { window.scrollTo(0,0); }
     else if (h && h !== 'home') { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
